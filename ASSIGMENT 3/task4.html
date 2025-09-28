@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>task4</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #ffffff;
+        }
+
+        .header {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 20px rgba(0, 212, 255, 0.3);
+            backdrop-filter: blur(10px);
+            border-bottom: 2px solid #00d4ff;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #00d4ff;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .projects-section h2 {
+            margin-bottom: 1.5rem;
+            color: #00d4ff;
+            font-size: 2rem;
+            border-left: 4px solid #00d4ff;
+            padding-left: 1rem;
+        }
+
+        .projects-grid {
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .project-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4);
+            border-color: #00d4ff;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1rem;
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            color: #00d4ff;
+            font-weight: bold;
+        }
+
+        .project-date {
+            color: #cccccc;
+            font-size: 0.9rem;
+            background: rgba(0, 212, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+        }
+
+        .project-description {
+            color: #cccccc;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .tech-tag {
+            background: rgba(0, 212, 255, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #00d4ff;
+            border: 1px solid rgba(0, 212, 255, 0.3);
+        }
+
+        .project-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary {
+            background: #00d4ff;
+            color: #000000;
+        }
+
+        .btn-primary:hover {
+            background: #0099cc;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #00d4ff;
+            border: 2px solid #00d4ff;
+        }
+
+        .btn-secondary:hover {
+            background: #00d4ff;
+            color: #000000;
+        }
+
+        .sidebar {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 20px rgba(0, 212, 255, 0.2);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            backdrop-filter: blur(10px);
+            height: fit-content;
+        }
+
+        .sidebar-section {
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-section h3 {
+            color: #00d4ff;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid rgba(0, 212, 255, 0.3);
+            font-size: 1.2rem;
+        }
+
+        .skills-list {
+            list-style: none;
+        }
+
+        .skills-list li {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background: rgba(0, 212, 255, 0.1);
+            border-radius: 6px;
+            border-left: 3px solid #00d4ff;
+        }
+
+        .contact-info p {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #cccccc;
+        }
+
+        .racing-stats {
+            background: rgba(0, 212, 255, 0.1);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            color: #cccccc;
+        }
+
+        .footer {
+            background: rgba(44, 62, 80, 0.95);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 2px solid #00d4ff;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            color: #00d4ff;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: bold;
+        }
+
+        .social-links a:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                padding: 0 1rem;
+            }
+
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .project-header {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+
+            .project-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <div class="logo">Ryosuke Takahashi</div>
+            <ul class="nav-links">
+                <li><a href="#projects">Racing Projects</a></li>
+                <li><a href="#tuning">Tuning</a></li>
+                <li><a href="#team">Akagi RedSuns</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-container">
+        <section class="projects-section">
+            <h2>Racing Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Mazda RX-7 FC3S Tuning</h3>
+                        <span class="project-date">Current Project</span>
+                    </div>
+                    <p class="project-description">
+                        High-performance tuning of the Mazda RX-7 FC3S with focus on rotary engine optimization, 
+                        weight distribution, and aerodynamic improvements for mountain pass racing.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Rotary Engine Tuning</span>
+                        <span class="tech-tag">Aerodynamics</span>
+                        <span class="tech-tag">Suspension Setup</span>
+                        <span class="tech-tag">Weight Reduction</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">Project Details</a>
+                        <a href="#" class="btn btn-secondary">Performance Data</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Akagi Downhill Racing Line</h3>
+                        <span class="project-date">Completed</span>
+                    </div>
+                    <p class="project-description">
+                        Development of optimal racing lines and braking points for Akagi mountain pass downhill course. 
+                        Includes cornering techniques and gear selection strategies.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Racing Line Analysis</span>
+                        <span class="tech-tag">Braking Points</span>
+                        <span class="tech-tag">Cornering Techniques</span>
+                        <span class="tech-tag">Gear Strategy</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">Course Analysis</a>
+                        <a href="#" class="btn btn-secondary">Training Program</a>
+                    </div>
+                </div>
+
+                <div class="project-card">
+                    <div class="project-header">
+                        <h3 class="project-title">Team Akagi RedSuns</h3>
+                        <span class="project-date">Ongoing</span>
+                    </div>
+                    <p class="project-description">
+                        Leadership and management of Akagi RedSuns racing team. Driver training, team strategy development, 
+                        and technical support for team members.
+                    </p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Team Management</span>
+                        <span class="tech-tag">Driver Training</span>
+                        <span class="tech-tag">Race Strategy</span>
+                        <span class="tech-tag">Technical Support</span>
+                    </div>
+                    <div class="project-actions">
+                        <a href="#" class="btn btn-primary">Team Profile</a>
+                        <a href="#" class="btn btn-secondary">Join Team</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar">
+            <div class="sidebar-section">
+                <h3>Racing Specialties</h3>
+                <ul class="skills-list">
+                    <li>Rotary Engine Tuning</li>
+                    <li>Mountain Pass Racing</li>
+                    <li>Aerodynamic Optimization</li>
+                    <li>Suspension Geometry</li>
+                    <li>Race Strategy Development</li>
+                    <li>Driver Training & Coaching</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Contact Info</h3>
+                <div class="contact-info">
+                    <p>🏎️ Akagi RedSuns Team Leader</p>
+                    <p>📍 Akagi Mountain Pass, Gunma</p>
+                    <p>🎓 Gunma Prefectural College of Health Sciences</p>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Racing Statistics</h3>
+                <div class="racing-stats">
+                    <div class="stat-item">
+                        <span>Mountain Pass Wins:</span>
+                        <span>47</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Team Members:</span>
+                        <span>12</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Current Vehicle:</span>
+                        <span>Mazda RX-7 FC3S</span>
+                    </div>
+                    <div class="stat-item">
+                        <span>Racing Style:</span>
+                        <span>Technical & Calculated</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>"The reason you lose is because you're weak. It has nothing to do with your car." - Ryosuke Takahashi</p>
+            <div class="social-links">
+                <a href="#">Akagi RedSuns</a>
+                <a href="#">Racing Forum</a>
+                <a href="#">Tuning Blog</a>
+                <a href="#">Contact Team</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

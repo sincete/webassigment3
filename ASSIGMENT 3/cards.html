@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task1</title>
+    <style>
+        /* Task 1: Card Row Styles */
+        .cards-container {
+            display: flex; /* 2. Make container a flex container */
+            gap: 2rem; /* 4. Add consistent gaps between cards */
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #0a0a0a;
+        }
+
+        .card {
+            flex: 1; /* 3. Ensure all cards have equal height and width */
+            background: #1a1a1a;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(255,255,255,0.1);
+            transition: all 0.3s ease; /* For hover effects */
+            display: flex;
+            flex-direction: column; /* 3. Equal height cards */
+            border: 1px solid #333;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 1.5rem;
+            flex-grow: 1; /* 3. Make content area grow to fill space */
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+            color: #ffffff;
+        }
+
+        .card-text {
+            color: #cccccc;
+            margin-bottom: 1rem;
+            flex-grow: 1; /* Push button to bottom */
+        }
+
+        .card-button {
+            background-color: #00d4ff;
+            color: #000000;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            align-self: flex-start;
+            font-weight: bold;
+        }
+
+        .card-button:hover {
+            background-color: #0099cc;
+        }
+
+        /* 5. Hover effects */
+        .card:hover {
+            transform: translateY(-5px); /* Lift effect */
+            box-shadow: 0 8px 25px rgba(0,212,255,0.3); /* Shadow effect */
+            border-color: #00d4ff;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            margin: 0;
+            padding: 0;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="cards-container">
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/6c/04/ed/6c04ed8a299168ab7a157f3c4b30f8ce.jpg" alt="Card 1" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">Ryosuke Takahashi</h3>
+                <p class="card-text">He is the founder, and leader of both the Akagi RedSuns and Project D.</p>
+                <button class="card-button">Learn More</button>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/736x/54/42/c1/5442c1173d7d6deffb2ea7e697c80501.jpg" alt="Card 2" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">Keisuke Takahashi</h3>
+                <p class="card-text">He is a major character in Initial D, and the secondary protagonist of the Project D Arc.</p>
+                <button class="card-button">Learn More</button>
+            </div>
+        </div>
+
+        
+        <div class="card">
+            <img src="https://i.pinimg.com/1200x/d0/44/39/d04439a7be34ab6ead6604561ec9e44a.jpg" alt="Card 3" class="card-image">
+            <div class="card-content">
+                <h3 class="card-title">Takumi Fujiwara</h3>
+                <p class="card-text">He acts as the delivery boy for his father's tofu business, driving his father's Toyota Sprinter Trueno.</p>
+                <button class="card-button">Learn More</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

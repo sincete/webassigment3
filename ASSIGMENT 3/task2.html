@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task2</title>
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+        }
+
+        /* 2. Turn the parent container into a grid container */
+        .grid-container {
+            display: grid;
+            min-height: 100vh;
+            
+            /* 3. Define grid rows and columns */
+            grid-template-rows: auto 1fr auto;
+            grid-template-columns: 250px 1fr;
+            
+            /* 4. Assign grid areas */
+            grid-template-areas: 
+                "header header"
+                "sidebar main"
+                "footer footer";
+        }
+
+        /* Grid area styles */
+        .header {
+            grid-area: header;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .sidebar {
+            grid-area: sidebar;
+            background-color: #34495e;
+            color: white;
+            padding: 2rem;
+        }
+
+        .main-content {
+            grid-area: main;
+            background-color: #ecf0f1;
+            padding: 2rem;
+        }
+
+        .footer {
+            grid-area: footer;
+            background-color: #2c3e50;
+            color: white;
+            padding: 1rem 2rem;
+            text-align: center;
+        }
+
+        /* Content styles for better visualization */
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav li {
+            margin-bottom: 1rem;
+        }
+
+        .sidebar nav a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .sidebar nav a:hover {
+            color: white;
+        }
+
+        .main-content h2 {
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .main-content p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+                grid-template-areas: 
+                    "header"
+                    "main"
+                    "sidebar"
+                    "footer";
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="grid-container">
+        <header class="header">
+            <h1>Initial D</h1>
+        </header>
+
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h2>Takumi Fujiwara</h2>
+            <p>He acts as the delivery boy for his father's tofu business, driving his father's Toyota Sprinter Trueno GT-APEX (AE86) up to the top of the mountain every morning to deliver tofu to the hotels for the day.</p>
+            <p>He was eventually invited to join Project D as their downhill ace.</p>
+            <p>After defeating Keisuke Takahashi in an impromptu battle he was nicknamed the "White Ghost of Akina" and began racing on his own, occasionally representing the Akina SpeedStars in battle.</p>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Website Footer. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
